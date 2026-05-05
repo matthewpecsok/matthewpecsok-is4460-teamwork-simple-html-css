@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Financial Group | Trusted Financial Services</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a1a2e;
+            background: #f8f9fc;
+            line-height: 1.6;
+        }
+
+        /* ===== Navigation ===== */
+        nav {
+            background: #0a1931;
+            padding: 0 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-logo span {
+            color: #c9a84c;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: #cdd6e0;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #c9a84c;
+        }
+
+        .nav-cta {
+            background: #c9a84c;
+            color: #0a1931 !important;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 600 !important;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: #e0c060 !important;
+            color: #0a1931 !important;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            background: linear-gradient(135deg, #0a1931 0%, #162b52 60%, #1a3a6e 100%);
+            color: #fff;
+            padding: 100px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 400px;
+            height: 400px;
+            background: rgba(201,168,76,0.08);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -60px;
+            width: 300px;
+            height: 300px;
+            background: rgba(201,168,76,0.06);
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,168,76,0.2);
+            color: #c9a84c;
+            border: 1px solid rgba(201,168,76,0.4);
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 span {
+            color: #c9a84c;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #b0bec5;
+            max-width: 560px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #c9a84c;
+            color: #0a1931;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #e0c060;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255,255,255,0.4);
+            color: #fff;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: border-color 0.2s, background 0.2s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: #c9a84c;
+            background: rgba(201,168,76,0.1);
+        }
+
+        /* ===== Stats Bar ===== */
+        .stats-bar {
+            background: #fff;
+            border-bottom: 1px solid #e8ecf0;
+            padding: 32px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0a1931;
+        }
+
+        .stat-number span {
+            color: #c9a84c;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #6b7a8d;
+            font-weight: 500;
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== Section Shared ===== */
+        section {
+            padding: 80px 40px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: #c9a84c;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0a1931;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: #6b7a8d;
+            font-size: 1.05rem;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* ===== Services ===== */
+        .services {
+            background: #f8f9fc;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 36px 28px;
+            border: 1px solid #e8ecf0;
+            transition: box-shadow 0.2s, transform 0.2s;
+            position: relative;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 8px 32px rgba(10,25,49,0.1);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #0a1931, #162b52);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #0a1931;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #6b7a8d;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .service-card .learn-more {
+            display: inline-block;
+            margin-top: 16px;
+            color: #c9a84c;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+
+        .service-card .learn-more:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== Why Us ===== */
+        .why-us {
+            background: #fff;
+        }
+
+        .why-us-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .why-us-content h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0a1931;
+            margin-bottom: 20px;
+            line-height: 1.25;
+        }
+
+        .why-us-content h2 span {
+            color: #c9a84c;
+        }
+
+        .why-us-content p {
+            color: #6b7a8d;
+            font-size: 1rem;
+            margin-bottom: 32px;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 0.95rem;
+            color: #3a4a5c;
+        }
+
+        .feature-check {
+            width: 22px;
+            height: 22px;
+            background: #c9a84c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: #0a1931;
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        .why-us-visual {
+            background: linear-gradient(135deg, #0a1931, #162b52);
+            border-radius: 16px;
+            padding: 48px 36px;
+            color: #fff;
+        }
+
+        .testimonial-quote {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #cdd6e0;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        .testimonial-quote::before {
+            content: '\201C';
+            font-size: 3rem;
+            color: #c9a84c;
+            line-height: 0;
+            vertical-align: -0.5em;
+            margin-right: 4px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .testimonial-avatar {
+            width: 48px;
+            height: 48px;
+            background: #c9a84c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #0a1931;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-author-info strong {
+            display: block;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .testimonial-author-info span {
+            font-size: 0.85rem;
+            color: #7b8eac;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(135deg, #0a1931 0%, #162b52 100%);
+            color: #fff;
+            text-align: center;
+            padding: 80px 40px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-section h2 span {
+            color: #c9a84c;
+        }
+
+        .cta-section p {
+            color: #b0bec5;
+            font-size: 1.05rem;
+            margin-bottom: 36px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .cta-form input[type="email"] {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 18px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .cta-form button {
+            background: #c9a84c;
+            color: #0a1931;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .cta-form button:hover {
+            background: #e0c060;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: #060f1e;
+            color: #6b7a8d;
+            padding: 48px 40px 28px;
+        }
+
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            margin-top: 12px;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+
+        .footer-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .footer-logo span {
+            color: #c9a84c;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-col ul a {
+            color: #6b7a8d;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col ul a:hover {
+            color: #c9a84c;
+        }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid #1a2a3e;
+            margin-bottom: 24px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom a {
+            color: #6b7a8d;
+            text-decoration: none;
+        }
+
+        .footer-bottom a:hover {
+            color: #c9a84c;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .stats-bar { gap: 40px; }
+            .why-us-inner { grid-template-columns: 1fr; }
+            .footer-top { flex-direction: column; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-logo">Apex <span>Financial</span> Group</div>
+        <ul class="nav-links">
+            <li><a href="#">Services</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Insights</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#" class="nav-cta">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">Trusted Since 1998</div>
+        <h1>Your <span>Financial Future</span><br>Starts Here</h1>
+        <p>We help individuals, families, and businesses grow and protect their wealth with tailored financial strategies built for the long term.</p>
+        <div class="hero-buttons">
+            <a href="#" class="btn-primary">Schedule a Consultation</a>
+            <a href="#" class="btn-outline">Explore Our Services</a>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-number">$<span>4.2</span>B</div>
+            <div class="stat-label">Assets Under Management</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span>25</span>+</div>
+            <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span>12,000</span>+</div>
+            <div class="stat-label">Clients Served</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number"><span>98</span>%</div>
+            <div class="stat-label">Client Retention Rate</div>
+        </div>
+    </div>
+
+    <!-- Services -->
+    <section class="services">
+        <div class="section-header">
+            <div class="section-tag">What We Offer</div>
+            <h2>Comprehensive Financial Services</h2>
+            <p>From wealth management to retirement planning, we offer a full suite of services to meet your financial goals.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">&#128200;</div>
+                <h3>Wealth Management</h3>
+                <p>Personalized investment strategies designed to grow and preserve your wealth across all market cycles.</p>
+                <a href="#" class="learn-more">Learn more &rarr;</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#127968;</div>
+                <h3>Retirement Planning</h3>
+                <p>Build a roadmap for a secure and comfortable retirement with tailored savings and income strategies.</p>
+                <a href="#" class="learn-more">Learn more &rarr;</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128181;</div>
+                <h3>Tax Strategy</h3>
+                <p>Minimize your tax burden with proactive planning and smart structuring of your assets and income.</p>
+                <a href="#" class="learn-more">Learn more &rarr;</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128196;</div>
+                <h3>Estate Planning</h3>
+                <p>Ensure your legacy is protected and your assets are transferred to the people and causes you care about.</p>
+                <a href="#" class="learn-more">Learn more &rarr;</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128293;</div>
+                <h3>Business Finance</h3>
+                <p>Strategic financial guidance for business owners including cash flow management, exit planning, and more.</p>
+                <a href="#" class="learn-more">Learn more &rarr;</a>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">&#128737;</div>
+                <h3>Insurance &amp; Protection</h3>
+                <p>Protect what matters most with life, disability, and long-term care insurance solutions tailored to you.</p>
+                <a href="#" class="learn-more">Learn more &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="why-us">
+        <div class="why-us-inner">
+            <div class="why-us-content">
+                <div class="section-tag">Why Choose Us</div>
+                <h2>A Partner You Can <span>Trust</span></h2>
+                <p>We believe financial advice should be clear, honest, and always in your best interest. Our fiduciary advisors put your goals first—every time.</p>
+                <ul class="feature-list">
+                    <li>
+                        <span class="feature-check">&#10003;</span>
+                        Fiduciary standard — we always act in your best interest
+                    </li>
+                    <li>
+                        <span class="feature-check">&#10003;</span>
+                        Fee-only model with complete transparency and no hidden costs
+                    </li>
+                    <li>
+                        <span class="feature-check">&#10003;</span>
+                        Dedicated advisor assigned to your account from day one
+                    </li>
+                    <li>
+                        <span class="feature-check">&#10003;</span>
+                        Ongoing portfolio monitoring with quarterly reviews
+                    </li>
+                    <li>
+                        <span class="feature-check">&#10003;</span>
+                        Certified Financial Planners (CFP&reg;) on every team
+                    </li>
+                </ul>
+            </div>
+            <div class="why-us-visual">
+                <p class="testimonial-quote">
+                    Apex Financial transformed how I think about my money. Their team helped me create a plan I actually understand—and stick to. I've never felt more confident about my financial future.
+                </p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SR</div>
+                    <div class="testimonial-author-info">
+                        <strong>Sarah R.</strong>
+                        <span>Client since 2015 &bull; Retired Educator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>Ready to Build Your <span>Financial Plan?</span></h2>
+        <p>Join thousands of clients who trust Apex Financial Group. Get a free consultation today—no commitment required.</p>
+        <div class="cta-form">
+            <input type="email" placeholder="Enter your email address">
+            <button type="button">Get Started</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="footer-logo">Apex <span>Financial</span> Group</div>
+                    <p>Helping individuals, families, and businesses achieve financial confidence since 1998.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Wealth Management</a></li>
+                        <li><a href="#">Retirement Planning</a></li>
+                        <li><a href="#">Tax Strategy</a></li>
+                        <li><a href="#">Estate Planning</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Financial Insights</a></li>
+                        <li><a href="#">Market Updates</a></li>
+                        <li><a href="#">Client Portal</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="footer-bottom">
+                <span>&copy; 2024 Apex Financial Group. All rights reserved.</span>
+                <span>
+                    <a href="#">Privacy Policy</a> &bull;
+                    <a href="#">Terms of Service</a> &bull;
+                    <a href="#">Disclosures</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
